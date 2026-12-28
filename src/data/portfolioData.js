@@ -124,6 +124,7 @@ export const SKILL_CATEGORIES = [
 export const PROJECTS = [
   {
     id: 'project-portfolio',
+    liveUrl: '',
     title: 'Personal Portfolio',
     image: './assets/portfolio.png',
     imageAlt: 'Personal Portfolio project preview',
@@ -142,6 +143,7 @@ export const PROJECTS = [
   },
   {
     id: 'project-currency',
+    liveUrl: '',
     title: 'Currency Exchange Web',
     image: './assets/Currency%20Exchange.png',
     imageAlt: 'Currency Exchange Web project preview',
@@ -152,6 +154,7 @@ export const PROJECTS = [
   },
   {
     id: 'project-agent',
+    liveUrl: '',
     title: 'AI Assistant',
     image: './assets/ai_assistant.png',
     imageAlt: 'AI Assistant project preview',
@@ -162,6 +165,7 @@ export const PROJECTS = [
   },
   {
     id: 'project-store',
+    liveUrl: '',
     title: 'E-commerce Web',
     image: './assets/e-commerce.png',
     imageAlt: 'E-commerce Web project preview',
@@ -172,6 +176,7 @@ export const PROJECTS = [
   },
   {
     id: 'project-edupath',
+    liveUrl: '',
     title: 'EduPath',
     image: './assets/edupath.png',
     imageAlt: 'EduPath project preview',

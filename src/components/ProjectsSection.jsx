@@ -2,6 +2,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { PROFILE, PROJECTS } from '../data/portfolioData';
 import SoundFX from '../utils/soundFx';
 
+const viewProjectLabel = (
+  <>
+    View Project
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M5 15 15 5M5 5h10v10" />
+    </svg>
+  </>
+);
+
 export default function ProjectsSection() {
   const [current, setCurrent] = useState(0);
   const pagesRef = useRef(null);
@@ -103,74 +112,90 @@ export default function ProjectsSection() {
         </div>
 
         <div className="project-book" onKeyDown={handleKeyDown}>
-          <div className="project-phone reveal" data-reveal-dir="left">
-            <div
-              ref={pagesRef}
-              className="project-pages"
-              role="region"
-              aria-label="Project preview"
-              tabIndex={0}
-            >
-              {PROJECTS.map((project, idx) => (
-                <article
-                  key={project.id}
-                  id={project.id}
-                  aria-labelledby={`title-${project.id}`}
-                  hidden={idx !== current}
-                >
-                  <img
-                    className="project-cover"
-                    src={project.image}
-                    alt={project.imageAlt}
-                    width={project.width}
-                    height={project.height}
-                    loading="lazy"
-                  />
-                  <h3 className="project-title" id={`title-${project.id}`}>
-                    {project.title}
-                  </h3>
-                  <p className="project-summary">{project.summary}</p>
-                  {project.bullets && (
-                    <ul className="project-bullets">
-                      {project.bullets.map((b) => (
-                        <li key={b}>{b}</li>
-                      ))}
-                    </ul>
-                  )}
-                  {project.tags && (
-                    <div className="project-footer">
-                      <div className="tech-tags">
-                        {project.tags.map((tag) => (
-                          <span key={tag}>{tag}</span>
+          <div className="project-preview reveal" data-reveal-dir="left">
+            <div className="project-phone">
+              <div
+                ref={pagesRef}
+                className="project-pages"
+                role="region"
+                aria-label="Project preview"
+                tabIndex={0}
+              >
+                {PROJECTS.map((project, idx) => (
+                  <article
+                    key={project.id}
+                    id={project.id}
+                    aria-labelledby={`title-${project.id}`}
+                    hidden={idx !== current}
+                  >
+                    <img
+                      className="project-cover"
+                      src={project.image}
+                      alt={project.imageAlt}
+                      width={project.width}
+                      height={project.height}
+                      loading="lazy"
+                    />
+                    <h3 className="project-title" id={`title-${project.id}`}>
+                      {project.title}
+                    </h3>
+                    <p className="project-summary">{project.summary}</p>
+                    {project.bullets && (
+                      <ul className="project-bullets">
+                        {project.bullets.map((b) => (
+                          <li key={b}>{b}</li>
                         ))}
-                      </div>
-                      {project.linkUrl && (
-                        <a
-                          href={project.linkUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="project-link"
-                        >
-                          <span>{project.linkLabel}</span>
-                          <svg
-                            className="arrow-icon"
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            aria-hidden="true"
+                      </ul>
+                    )}
+                    {project.tags && (
+                      <div className="project-footer">
+                        <div className="tech-tags">
+                          {project.tags.map((tag) => (
+                            <span key={tag}>{tag}</span>
+                          ))}
+                        </div>
+                        {project.linkUrl && (
+                          <a
+                            href={project.linkUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-link"
                           >
-                            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" />
-                          </svg>
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </article>
-              ))}
+                            <span>{project.linkLabel}</span>
+                            <svg
+                              className="arrow-icon"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.6"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" />
+                            </svg>
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </article>
+                ))}
+              </div>
             </div>
+            {activeProject.liveUrl ? (
+              <a
+                className="btn-outline project-cta"
+                href={activeProject.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {viewProjectLabel}
+              </a>
+            ) : (
+              <button type="button" className="btn-outline project-cta" disabled>
+                {viewProjectLabel}
+              </button>
+            )}
           </div>
 
           <div

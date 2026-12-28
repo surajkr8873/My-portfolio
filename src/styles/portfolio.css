@@ -1270,10 +1270,50 @@ textarea {
   align-items: center;
   gap: clamp(20px, 3vw, 48px);
 }
-.project-phone {
-  position: relative;
+.project-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
   justify-self: center;
   width: min(100%, 340px);
+}
+.project-cta {
+  gap: 22px;
+  padding: 6px 6px 6px 24px;
+  border-radius: 999px;
+  border-color: var(--border-strong);
+  background: linear-gradient(165deg, #303033, #141416 75%);
+  box-shadow: inset 0 1px 0 #ffffff1a, 0 6px 16px #0006;
+  font: 600 0.96rem/1.3 var(--font-display);
+}
+.project-cta svg {
+  width: 36px;
+  height: 36px;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.project-cta:disabled {
+  color: #dedee2;
+  pointer-events: none;
+}
+.project-cta:disabled svg {
+  background: #c8c8ce;
+}
+.project-cta:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 4px;
+}
+.project-phone {
+  position: relative;
+  width: 100%;
+  min-height: 0;
   aspect-ratio: 10 / 20;
   padding: 8px;
   border: 2px solid #9a9794;
