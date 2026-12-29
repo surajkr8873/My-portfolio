@@ -124,7 +124,7 @@ export const SKILL_CATEGORIES = [
 export const PROJECTS = [
   {
     id: 'project-portfolio',
-    liveUrl: '',
+    liveUrl: 'https://anothersuraj.in',
     title: 'Personal Portfolio',
     image: './assets/portfolio.png',
     imageAlt: 'Personal Portfolio project preview',
@@ -176,7 +176,7 @@ export const PROJECTS = [
   },
   {
     id: 'project-edupath',
-    liveUrl: '',
+    liveUrl: 'https://education-platform-tawny.vercel.app',
     title: 'EduPath',
     image: './assets/edupath.png',
     imageAlt: 'EduPath project preview',
