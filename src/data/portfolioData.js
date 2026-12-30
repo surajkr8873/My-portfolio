@@ -143,7 +143,7 @@ export const PROJECTS = [
   },
   {
     id: 'project-edupath',
-    liveUrl: 'https://education-platform-tawny.vercel.app',
+    liveUrl: 'https://education-platform-frontend-orcin.vercel.app',
     title: 'EduPath',
     image: './assets/edupath.png',
     imageAlt: 'EduPath project preview',
