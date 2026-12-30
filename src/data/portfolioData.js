@@ -142,39 +142,6 @@ export const PROJECTS = [
     linkUrl: 'https://github.com/surajkr8873/My-portfolio',
   },
   {
-    id: 'project-currency',
-    liveUrl: '',
-    title: 'Currency Exchange Web',
-    image: './assets/Currency%20Exchange.png',
-    imageAlt: 'Currency Exchange Web project preview',
-    width: 1671,
-    height: 941,
-    summary:
-      'A currency converter for comparing an amount in two currencies. The conversion view brings the original amount, exchange rate and converted total together.',
-  },
-  {
-    id: 'project-agent',
-    liveUrl: '',
-    title: 'AI Assistant',
-    image: './assets/ai_assistant.png',
-    imageAlt: 'AI Assistant project preview',
-    width: 1671,
-    height: 941,
-    summary:
-      'A conversational assistant project exploring how a written request can be broken into smaller steps. Its focus is the flow from a user’s instructions to a useful response.',
-  },
-  {
-    id: 'project-store',
-    liveUrl: '',
-    title: 'E-commerce Web',
-    image: './assets/e-commerce.png',
-    imageAlt: 'E-commerce Web project preview',
-    width: 1670,
-    height: 941,
-    summary:
-      'An online storefront project focused on the shopping journey. The design follows a shopper from browsing a catalogue to reviewing a product and choosing what to add to a cart.',
-  },
-  {
     id: 'project-edupath',
     liveUrl: 'https://education-platform-tawny.vercel.app',
     title: 'EduPath',

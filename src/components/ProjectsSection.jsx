@@ -209,17 +209,6 @@ export default function ProjectsSection() {
                   <rect x="3" y="5" width="26" height="22" rx="3" />
                   <path d="M3 11h26m-17 5-3 3 3 3m8-6 3 3-3 3" />
                 </symbol>
-                <symbol id="mark-project-currency" viewBox="0 0 32 32">
-                  <path d="M4 10h23l-5-5m6 17H5l5 5" />
-                  <circle cx="16" cy="16" r="3" />
-                </symbol>
-                <symbol id="mark-project-agent" viewBox="0 0 32 32">
-                  <path d="M5 6h22v16H14l-7 5v-5H5z" />
-                  <path d="m16 9 1.4 3.6L21 14l-3.6 1.4L16 19l-1.4-3.6L11 14l3.6-1.4z" />
-                </symbol>
-                <symbol id="mark-project-store" viewBox="0 0 32 32">
-                  <path d="M7 11h18l2 17H5zM12 13V9a4 4 0 0 1 8 0v4" />
-                </symbol>
                 <symbol id="mark-project-edupath" viewBox="0 0 32 32">
                   <path d="M16 9c-4-3-8-4-13-3v18c5-1 9 0 13 3 4-3 8-4 13-3V6c-5-1-9 0-13 3zm0 0v18" />
                 </symbol>
@@ -238,6 +227,7 @@ export default function ProjectsSection() {
               {PROJECTS.map((project, idx) => {
                 let slot = 'back';
                 if (idx === current) slot = 'front';
+                else if (total === 2) slot = idx > current ? 'right' : 'left';
                 else if (idx === previousIndex) slot = 'left';
                 else if (idx === nextIndex) slot = 'right';
 
